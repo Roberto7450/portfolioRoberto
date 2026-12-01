@@ -79,16 +79,17 @@ Define la **configuración por defecto de cada contexto** (cada aplicación web)
 | `Environment` y `Parameter` | Variables y parámetros de configuración para las aplicaciones. |
  
 ---
- 
+
 ## 3. Mapa visual de dependencias
- 
+
 ![Mapa de dependencias entre los archivos de configuración de Tomcat](mapa_dependencias_tomcat.png)
- 
+
 **Lectura del mapa:**
- 
+
 1. Al arrancar, Tomcat lee **`server.xml`**, que define toda la estructura.
 2. `server.xml` declara el recurso `UserDatabase` (con `pathname="conf/tomcat-users.xml"`) y un `Realm` que lo usa; por eso depende de **`tomcat-users.xml`** para autenticar.
 3. El elemento `Host` de `server.xml` (`appBase="webapps"`) despliega las aplicaciones de `webapps/`.
 4. **`context.xml`** se aplica a todos los contextos. Cada aplicación puede ampliarlo o sustituirlo con su propio `META-INF/context.xml` o un fichero en `conf/Catalina/localhost/`.
-5. **`web.xml`** da los valores por defecto a todas las aplicaciones. El `WEB-INF/web.xml` de cada aplicación los amplía o sustituye, y los roles que exige (`auth-constraint`) se comprueban contra los usuarios de `tomcat-users.xml`.
-6. `context.xml` incluye `WatchedResource` apuntando a los `web.xml`: si cambian, la aplicación se recarga.
+5. **`web.xml`** da los valores por defecto a todas las aplicaciones. El `WEB-INF/web.xml` de cada aplicación los amplía o sustituye.
+   - **5b.** Los roles que exige una aplicación (`auth-constraint`) se comprueban contra los usuarios de `tomcat-users.xml`.
+6. `context.xml` incluye `WatchedResource` apuntando al `web.xml` global y al `WEB-INF/web.xml` de la aplicación: si alguno cambia, la aplicación se recarga.
